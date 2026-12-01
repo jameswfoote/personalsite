@@ -4,6 +4,12 @@ import { SHOW_PUBLICATIONS } from '../siteConfig';
 import { absoluteUrl, PERSON_ID, ORCID_URL, SITE_URL } from '../seo';
 import { publications, formatPublicationDate } from './data';
 
+// The site's own PDFs open in the same tab: iOS Safari can show a blank page
+// for a PDF opened in a new tab. External links still open in a new tab.
+function linkTarget(href: string) {
+  return href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' };
+}
+
 export default function Publications() {
   if (!SHOW_PUBLICATIONS) {
     notFound();
@@ -83,8 +89,7 @@ export default function Publications() {
                 <h3 style={{ fontSize: '17px', fontWeight: '500', lineHeight: '1.45', marginBottom: '10px' }}>
                   <a
                     href={publication.links[0].href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...linkTarget(publication.links[0].href)}
                     className="publication-link"
                     style={{ color: '#000', textDecoration: 'none' }}
                   >
@@ -97,8 +102,7 @@ export default function Publications() {
                     <a
                       key={link.label}
                       href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...linkTarget(link.href)}
                       style={{ color: '#000', textDecoration: 'underline' }}
                     >
                       {link.label}
