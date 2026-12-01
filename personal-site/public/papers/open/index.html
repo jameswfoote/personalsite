@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>James Foote</title>
+<style>html, body { margin: 0; background: #fff; }</style>
+</head>
+<body>
+<script>
+  // On iPhone and iPad, the site's PDF links open this page in the new tab
+  // (see app/layout.tsx). iOS Safari can show a blank page when a PDF is the
+  // first thing a new tab loads, so this page loads first and then opens the
+  // PDF in the same tab once the tab is on screen.
+  (function () {
+    var name = new URLSearchParams(location.search).get("f") || "";
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*[.]pdf$/.test(name)) {
+      location.replace("/publications/");
+      return;
+    }
+    var opened = false;
+    function openPdf() {
+      if (opened) return;
+      opened = true;
+      location.replace("/papers/" + name);
+    }
+    function openAfterPaint() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          setTimeout(openPdf, 100);
+        });
+      });
+      setTimeout(openPdf, 1500);
+    }
+    if (document.visibilityState === "hidden") {
+      document.addEventListener("visibilitychange", function onVisible() {
+        if (document.visibilityState === "hidden") return;
+        document.removeEventListener("visibilitychange", onVisible);
+        openAfterPaint();
+      });
+    } else {
+      openAfterPaint();
+    }
+  })();
+</script>
+</body>
+</html>

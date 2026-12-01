@@ -54,6 +54,28 @@ export default function RootLayout({
             })();`,
           }}
         />
+        {/* iOS Safari can show a blank page when a PDF is the first thing a new tab
+            loads. On iPhone and iPad, links to the site's own PDFs open
+            /papers/open/ in the new tab instead, and that page then loads the PDF
+            in the same tab. Other browsers and crawlers follow the links as written. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
+              var ua = navigator.userAgent;
+              var isIOS = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+              if (!isIOS) return;
+              document.addEventListener("click", function (event) {
+                if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                var link = event.target && event.target.closest ? event.target.closest('a[target="_blank"][href^="/papers/"][href$=".pdf"]') : null;
+                if (!link) return;
+                var name = link.getAttribute("href").slice(8);
+                if (!/^[A-Za-z0-9][A-Za-z0-9._-]*[.]pdf$/.test(name)) return;
+                event.preventDefault();
+                window.open("/papers/open/?f=" + encodeURIComponent(name), "_blank", "noopener");
+              });
+            })();`,
+          }}
+        />
       </head>
       <body
         className={`${raleway.variable} antialiased`}
