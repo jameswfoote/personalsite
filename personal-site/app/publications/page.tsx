@@ -70,10 +70,6 @@ export default function Publications() {
         <h2 style={{ fontSize: '28px', fontWeight: '400', marginBottom: '40px', textAlign: 'center' }}>Publications</h2>
 
         <div style={{ fontSize: '15px', lineHeight: '1.7', color: '#333' }}>
-          <p style={{ marginBottom: '32px' }}>
-            Papers, essays, and other miscellaneous thoughts.
-          </p>
-
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             {publications.map((publication) => (
               <article key={publication.title}>
@@ -91,7 +87,6 @@ export default function Publications() {
                     {publication.title}
                   </a>
                 </h3>
-                <p style={{ color: '#333', marginBottom: '12px' }}>{publication.summary}</p>
                 <div style={{ display: 'flex', gap: '20px', fontSize: '14px' }}>
                   {publication.links.map((link) => (
                     <a
