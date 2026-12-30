@@ -63,7 +63,7 @@ export default function Publications() {
             {publications.map((publication) => (
               <article key={publication.title}>
                 <p style={{ fontSize: '13px', color: '#999', marginBottom: '6px' }}>
-                  Preprint · <time dateTime={publication.published}>{formatPublicationDate(publication.published)}</time>
+                  <time dateTime={publication.published}>{formatPublicationDate(publication.published)}</time>
                 </p>
                 <h3 style={{ fontSize: '17px', fontWeight: '500', lineHeight: '1.45', marginBottom: '10px' }}>
                   <a
@@ -76,14 +76,7 @@ export default function Publications() {
                     {publication.title}
                   </a>
                 </h3>
-                <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', fontSize: '14px' }}>
-                  <Link
-                    href={publicationPath(publication)}
-                    aria-label={`Abstract: ${publication.title}`}
-                    style={{ color: '#000', textDecoration: 'underline' }}
-                  >
-                    Abstract
-                  </Link>
+                <div style={{ display: 'flex', gap: '20px', fontSize: '14px' }}>
                   {publication.links.map((link) => (
                     <a
                       key={link.label}

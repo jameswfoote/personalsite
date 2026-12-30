@@ -22,7 +22,6 @@ if (!config.showPublications) {
   const items = schema(index).mainEntity.itemListElement;
   for (const { item } of items) {
     const route = new URL(item.url).pathname;
-    assert(index.includes(`href="${route}"`));
     assert(sitemap.includes(item.url));
     assert(llms.includes(item.url));
     const html = readFileSync(join('out', route, 'index.html'), 'utf8');
@@ -36,6 +35,7 @@ if (!config.showPublications) {
     const pdf = new URL(article.encoding.contentUrl).pathname;
     assert(existsSync(join('out', pdf)), `Missing PDF for ${route}`);
     assert(html.includes(`href="${pdf}"`));
+    assert(index.includes(`href="${pdf}"`), `Publication index must keep the original direct PDF link: ${pdf}`);
     const body = html.replace(/<script\b[^]*?<\/script>/gi, '').replace(/<style\b[^]*?<\/style>/gi, '');
     assert(body.includes(article.abstract), `Full abstract must be visible without JavaScript: ${route}`);
     assert(!html.includes('name="robots" content="noindex'));
