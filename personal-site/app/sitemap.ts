@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { SHOW_PUBLICATIONS } from './siteConfig'
 import { absoluteUrl } from './seo'
-import { publications } from './publications/data'
+import { publications, publicationPath } from './publications/data'
 
 export const dynamic = 'force-static'
 
@@ -19,6 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.push({ url: absoluteUrl('/publications/'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 })
 
     for (const publication of publications) {
+      routes.push({
+        url: absoluteUrl(publicationPath(publication)),
+        lastModified: new Date(`${publication.published}T00:00:00Z`),
+      })
       for (const link of publication.links) {
         if (link.href.startsWith('/') && link.href.endsWith('.pdf')) {
           routes.push({

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SHOW_PUBLICATIONS } from '../siteConfig';
-import { absoluteUrl, PERSON_ID, ORCID_URL, SITE_URL } from '../seo';
-import { publications, formatPublicationDate } from './data';
+import { absoluteUrl } from '../seo';
+import { publications, formatPublicationDate, publicationPath } from './data';
 
 export default function Publications() {
   if (!SHOW_PUBLICATIONS) {
@@ -13,33 +13,22 @@ export default function Publications() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Publications',
-    description: 'Papers, essays, and other miscellaneous thoughts by James Foote.',
+    description: 'Research preprints by James Foote, with paper abstracts, PDFs, DOI records and research code.',
     url: absoluteUrl('/publications/'),
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: publications.map((publication, index) => {
-        const pdf = publication.links.find((link) => link.href.endsWith('.pdf'));
-        return {
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': 'ScholarlyArticle',
-            headline: publication.title,
-            name: publication.title,
-            abstract: publication.summary,
-            datePublished: publication.published,
-            author: { '@type': 'Person', '@id': PERSON_ID, name: 'James Foote', url: SITE_URL, sameAs: ORCID_URL },
-            url: publication.doi ? `https://doi.org/${publication.doi}` : absoluteUrl(publication.links[0].href),
-            ...(publication.doi && {
-              identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: publication.doi },
-            }),
-            ...(pdf && {
-              encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: absoluteUrl(pdf.href) },
-            }),
-            sameAs: publication.links.map((link) => absoluteUrl(link.href)),
-          },
-        };
-      }),
+      itemListElement: publications.map((publication, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'ScholarlyArticle',
+          '@id': absoluteUrl(publicationPath(publication)) + '#article',
+          name: publication.title,
+          datePublished: publication.published,
+          url: absoluteUrl(publicationPath(publication)),
+          creativeWorkStatus: 'Preprint',
+        },
+      })),
     },
   };
 
@@ -74,7 +63,7 @@ export default function Publications() {
             {publications.map((publication) => (
               <article key={publication.title}>
                 <p style={{ fontSize: '13px', color: '#999', marginBottom: '6px' }}>
-                  <time dateTime={publication.published}>{formatPublicationDate(publication.published)}</time>
+                  Preprint · <time dateTime={publication.published}>{formatPublicationDate(publication.published)}</time>
                 </p>
                 <h3 style={{ fontSize: '17px', fontWeight: '500', lineHeight: '1.45', marginBottom: '10px' }}>
                   <a
@@ -87,7 +76,14 @@ export default function Publications() {
                     {publication.title}
                   </a>
                 </h3>
-                <div style={{ display: 'flex', gap: '20px', fontSize: '14px' }}>
+                <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', fontSize: '14px' }}>
+                  <Link
+                    href={publicationPath(publication)}
+                    aria-label={`Abstract: ${publication.title}`}
+                    style={{ color: '#000', textDecoration: 'underline' }}
+                  >
+                    Abstract
+                  </Link>
                   {publication.links.map((link) => (
                     <a
                       key={link.label}

@@ -5,7 +5,7 @@ import { pageMetadata } from "../seo";
 export const metadata: Metadata = {
   ...pageMetadata({
     path: "/publications/",
-    description: "Papers, essays, and other miscellaneous thoughts by James Foote.",
+    description: "Research preprints by James Foote, with paper abstracts, PDFs, DOI records and research code.",
   }),
   ...(!SHOW_PUBLICATIONS && {
     robots: {

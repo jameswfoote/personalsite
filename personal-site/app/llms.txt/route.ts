@@ -1,6 +1,6 @@
 import { SHOW_PUBLICATIONS } from '../siteConfig'
 import { absoluteUrl, HOME_DESCRIPTION, ORCID_URL } from '../seo'
-import { publications, formatPublicationDate } from '../publications/data'
+import { publications, formatPublicationDate, publicationPath } from '../publications/data'
 
 export const dynamic = 'force-static'
 
@@ -24,7 +24,7 @@ export function GET() {
           const links = publication.links
             .map((link) => `[${link.label}](${absoluteUrl(link.href)})`)
             .join(', ')
-          return `- [${publication.title}](${absoluteUrl(publication.links[0].href)}) (${formatPublicationDate(publication.published)}): ${publication.summary} Links: ${links}.`
+          return `- [${publication.title}](${absoluteUrl(publicationPath(publication))}) (Preprint, James Foote; ${formatPublicationDate(publication.published)}): ${publication.summary} Links: ${links}.`
         }),
       ]
     : []
